@@ -45,4 +45,4 @@ Vendor protocol research requires a Brave Search API key. Set `BRAVE_SEARCH_API_
 
 ## License
 
-No license file is currently included. Add a license before redistributing this project under specific reuse terms.
+This project is distributed under the [MIT License](LICENSE). GitHub recognizes the standard root-level `LICENSE` file and displays the detected license on the repository page.
