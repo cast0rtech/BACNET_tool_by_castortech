@@ -21,6 +21,17 @@ A Python tool for discovering BACnet/IP devices, browsing BACnet objects, readin
 
 For command-line use, run `run-bacnet.cmd --help` or see [GUIA.md](GUIA.md) for setup, discovery, polling, troubleshooting, and network notes.
 
+## Build the Windows installer
+
+Install the pinned build tools, then run the build script:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r packaging\requirements-build.txt
+.\packaging\build_windows.ps1
+```
+
+The installer is a self-contained Windows executable at `dist/Bacnet_CT_Tool_Setup.exe`; a SHA-256 file and SPDX 2.3 runtime SBOM are generated alongside/in the packaged app. It installs per user under Local AppData and does not require administrator rights. The output is currently unsigned; see [SECURITY.md](SECURITY.md) and [SECURITY_ASSESSMENT.md](SECURITY_ASSESSMENT.md) for the security design, limitations, and release checklist.
+
 ## Install from source
 
 ```powershell
@@ -42,6 +53,10 @@ The GUI contains user-supplied point mapping hints for CAREL, Saia PCD, Riello U
 ## Optional protocol research
 
 Vendor protocol research requires a Brave Search API key. Set `BRAVE_SEARCH_API_KEY` and use `--vendor-intel`. Search results are leads to vendor documents, not proof that a specific model and firmware support a protocol. BACnet discovery and reads do not require this key.
+
+## Security
+
+The app is read-only on BACnet, uses no automatic firewall changes, and keeps online vendor research off until the operator opts in. That feature sends vendor and model search terms to Brave Search. BACnet/IP traffic should stay inside a trusted, segmented control network. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

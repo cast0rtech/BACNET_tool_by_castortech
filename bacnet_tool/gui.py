@@ -19,7 +19,7 @@ from .realtime_reader import BacnetReader, poll
 class BacnetGui:
     def __init__(self, root: tk.Tk):
         self.root = root
-        root.title("BACnet Local Tool")
+        root.title("Bacnet CT Tool")
         root.geometry("1360x900")
         root.minsize(1050, 700)
         root.configure(background="#edf2f8")
@@ -93,7 +93,7 @@ class BacnetGui:
         ttk.Label(config, text="Discovery wait (s)", style="Panel.TLabel").grid(row=0, column=3, sticky="w")
         ttk.Entry(config, textvariable=self.timeout, width=8).grid(row=1, column=3, padx=(0, 10), sticky="ew")
         self.vendor_intel = tk.BooleanVar(value=False)
-        ttk.Checkbutton(config, text="Research protocols online", variable=self.vendor_intel).grid(row=1, column=4, padx=8)
+        ttk.Checkbutton(config, text="Online research (vendor/model sent)", variable=self.vendor_intel).grid(row=1, column=4, padx=8)
         self.scan_button = ttk.Button(config, text="Discover devices", style="Accent.TButton", command=self.start_scan)
         self.scan_button.grid(row=1, column=5, padx=(8, 0))
         for col in range(6): config.columnconfigure(col, weight=1 if col < 2 else 0)

@@ -131,3 +131,18 @@ Ejecuta de nuevo **Discover devices** para actualizar las direcciones anunciadas
 - No interpretes una referencia de fabricante como una dirección confirmada: valida en la herramienta de ingeniería y documentación del modelo/firmware.
 - La investigación online es auxiliar. Confirma protocolo, puertos, opciones de autenticación y habilitación con documentación oficial del modelo concreto.
 - Evita escribir propiedades de control; esta herramienta está diseñada para descubrimiento y lectura.
+
+## 8. Crear el instalador Windows
+
+Desde PowerShell en Windows, instala las herramientas de compilación fijadas y ejecuta el script:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r packaging\requirements-build.txt
+.\packaging\build_windows.ps1
+```
+
+El instalador se crea en `dist\Bacnet_CT_Tool_Setup.exe`, junto con su suma SHA-256. La carpeta de la aplicación empaquetada incluye `SBOM.spdx.json` (SPDX 2.3), guía, licencia y política de seguridad. La instalación es por usuario, dentro de `%LOCALAPPDATA%\Programs`, sin servicio residente ni apertura automática del firewall. También registra el desinstalador en Apps & Features y ofrece acceso directo al escritorio. El binario no está firmado digitalmente; para publicar una versión distribuida ampliamente, firma el EXE y el instalador con un certificado Authenticode de confianza y publica la firma/checksum por un canal autenticado.
+
+## 9. Seguridad y marco europeo
+
+Consulta [`SECURITY.md`](SECURITY.md) para reportar vulnerabilidades y [`SECURITY_ASSESSMENT.md`](SECURITY_ASSESSMENT.md) para el registro de riesgos, controles existentes y tareas pendientes. El diseño incorpora valores seguros por defecto (sin escrituras BACnet, investigación online opt-in, instalación sin elevación), pero eso no equivale a certificación, declaración de conformidad ni marcado CE. El Cyber Resilience Act puede aplicar según la función exacta del producto y cómo se comercialice; completa la evaluación legal/técnica y el proceso de gestión de vulnerabilidades antes de distribuirlo comercialmente en la UE.
